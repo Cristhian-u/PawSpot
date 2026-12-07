@@ -1,0 +1,10 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "report_photos",
+      "fieldPath": "imageBase64",
+      "indexes": []
+    }
+  ]
+}
