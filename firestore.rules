@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /reports/{reportId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll([
+          'ownerId', 'petType', 'description', 'latitude', 'longitude',
+          'observedAt', 'createdAt', 'photoId'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'ownerId', 'petType', 'description', 'latitude', 'longitude',
+          'observedAt', 'createdAt', 'photoId'
+        ])
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.petType in ['dog', 'cat']
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 500
+        && request.resource.data.latitude is number
+        && request.resource.data.latitude >= -90
+        && request.resource.data.latitude <= 90
+        && request.resource.data.longitude is number
+        && request.resource.data.longitude >= -180
+        && request.resource.data.longitude <= 180
+        && request.resource.data.observedAt is timestamp
+        && request.resource.data.observedAt <= request.time + duration.value(5, 'm')
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.photoId == reportId
+        && getAfter(/databases/$(database)/documents/report_photos/$(reportId)).data.ownerId == request.auth.uid;
+    }
+
+    match /report_photos/{reportId} {
+      allow get: if signedIn()
+        && exists(/databases/$(database)/documents/reports/$(reportId));
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll(['ownerId', 'imageBase64'])
+        && request.resource.data.keys().hasOnly(['ownerId', 'imageBase64'])
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.imageBase64 is string
+        && request.resource.data.imageBase64.size() <= 700000
+        && getAfter(/databases/$(database)/documents/reports/$(reportId)).data.ownerId == request.auth.uid;
+    }
+  }
+}
