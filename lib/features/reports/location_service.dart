@@ -41,9 +41,12 @@ class DeviceLocationService implements LocationService {
 
     try {
       final position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
+        // LocationManager de Android: no exige el diálogo de
+        // "Precisión de ubicación" de Google Play Services.
+        locationSettings: AndroidSettings(
           accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 20),
+          timeLimit: const Duration(seconds: 20),
+          forceLocationManager: true,
         ),
       );
       // Precisión aproximada de 11 m para no publicar la ubicación exacta.

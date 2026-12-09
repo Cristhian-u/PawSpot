@@ -10,7 +10,7 @@ PawSpot es una aplicación Flutter para compartir avistamientos de perros y gato
 - Filtro de perros, gatos o todos, guardado con SharedPreferences.
 - Interfaz Material 3 verde pastel y estados vacíos reales. **No hay reportes ni cuentas simulados en la aplicación**; las pruebas automatizadas usan servicios falsos.
 
-La integración extremo a extremo **todavía no está validada**: falta conectar un proyecto Firebase real, desplegar allí las reglas y probar el flujo completo en Android. Las reglas sí pasaron una prueba con el emulador local. Sin Firebase, la app explica qué falta y no permite publicar.
+La integración extremo a extremo **está validada** (9 de diciembre de 2026) con el proyecto Firebase Spark `pawspot-fc956` en un emulador Android Pixel 7 Pro: registro, publicación con foto de galería, GPS y descripción, listado, detalle, mapa, historial y filtro. Las reglas de `firestore.rules` están publicadas y se comprobaron con dos cuentas reales (ver [Docs/DevelopmentLog.md](Docs/DevelopmentLog.md)). Sin Firebase, la app explica qué falta y no permite publicar.
 
 ## Tecnología y almacenamiento
 
@@ -46,7 +46,13 @@ flutter test
 flutter build apk --debug
 ```
 
-El APK de depuración **se compiló correctamente sin configuración Firebase** tras instalar el NDK y CMake requeridos. Para probar publicación real sí hace falta configurar Firebase y compilar con `--dart-define-from-file=config/firebase.local.json`. Las pruebas automatizadas no demuestran conectividad con ese servicio. Ver [Docs/DevelopmentLog.md](Docs/DevelopmentLog.md).
+Para instalar en un emulador con poco espacio conviene el APK release de una sola arquitectura (unos 22 MB; el de depuración ocupa unos 250 MB):
+
+```bash
+flutter build apk --release --target-platform android-x64 --dart-define-from-file=config/firebase.local.json
+```
+
+Las pruebas automatizadas usan servicios falsos; la conectividad con Firebase se validó manualmente en el emulador. Ver [Docs/DevelopmentLog.md](Docs/DevelopmentLog.md).
 
 ## Prueba manual en Android
 
@@ -63,7 +69,7 @@ El APK de depuración **se compiló correctamente sin configuración Firebase** 
 - `lib/features/`: autenticación, reportes, mapa, perfil y preferencias.
 - `test/`: pruebas de interfaz y flujo con servicios falsos.
 - `firestore_tests/`: prueba local de permisos con Firebase Emulator Suite.
-- `firestore.rules`, `firestore.indexes.json`: acceso y datos, pendientes de despliegue y prueba con Firebase real.
+- `firestore.rules`, `firestore.indexes.json`: acceso y datos. Las reglas están publicadas y probadas en Firebase real; la exclusión de índice de `imageBase64` es opcional y se despliega con Firebase CLI.
 - `Docs/`: alcance, plan, configuración y registro de desarrollo.
 
 Consulta [Docs/MVP.md](Docs/MVP.md), [Docs/Roadmap.md](Docs/Roadmap.md) y [Docs/DevelopmentLog.md](Docs/DevelopmentLog.md).
