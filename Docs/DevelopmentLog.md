@@ -1,5 +1,15 @@
 # Registro de desarrollo
 
+## 2026-12-09 · Integración real con Firebase (T08/T10) y entrega
+
+- Proyecto Firebase Spark `pawspot-fc956` con app Android `com.example.pawspot`. Los cuatro valores de cliente se copiaron del `google-services.json` a `config/firebase.local.json` (ignorado por Git). Authentication con correo/contraseña estaba activo; Cloud Firestore se creó en la consola y `firestore.rules` se publicó desde la pestaña Reglas. No se activó Blaze.
+- El APK de depuración (unos 250 MB) no cabía en el emulador; se usó `flutter build apk --release --target-platform android-x64 --dart-define-from-file=config/firebase.local.json` (22 MB).
+- GPS: con `LocationSettings` el plugin usaba Google Play Services, que abre el diálogo «Precisión de la ubicación» y falla si se rechaza. `location_service.dart` usa ahora `AndroidSettings(forceLocationManager: true)`, que lee el GPS del sistema sin ese diálogo. Verificado en el emulador con `adb emu geo fix -66.1568 -17.3895`.
+- Flujo validado en el emulador Pixel 7 Pro y grabado en video: registro de cuenta de prueba, publicación de un perro con foto de galería, descripción y GPS, listado, detalle con foto, marcador en el mapa, «Mis reportes» y filtro «Solo gatos» (lista y mapa vacíos). El reporte quedó en `reports` y su foto en `report_photos`.
+- Prueba con segunda cuenta contra Firestore real (API REST, 8/8 correctas): la segunda cuenta ve el reporte y su foto; su historial está vacío; sin sesión no se puede leer; se rechaza publicar a nombre de otro usuario, editar o borrar un reporte ajeno y crear un reporte sin foto o sin campos obligatorios.
+- `flutter analyze` sin incidencias en el archivo modificado; `flutter test`: 4 pruebas aprobadas.
+- Pendiente opcional: desplegar `firestore.indexes.json` con Firebase CLI (excluye `imageBase64` de la indexación) y definir el `applicationId` definitivo antes de publicar en tiendas.
+
 ## 2026-12-03 · Implementación del MVP en código
 
 - Añadidos modelo de avistamiento, repositorio Firestore, listado, detalle, formulario, cámara/galería, GPS, fecha/hora, mapa con marcadores, historial y filtro local.

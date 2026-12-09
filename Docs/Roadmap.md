@@ -5,13 +5,13 @@ Fecha límite: **9 de diciembre de 2026**. «Código listo» indica implementaci
 | Tarea | Fecha límite | Objetivo | Estado |
 | --- | --- | --- | --- |
 | T02 | 2 dic | Proyecto Flutter, arquitectura, tema, navegación y documentación inicial | Código listo; pruebas locales pasaron |
-| T03 | 3 dic | Registro e inicio de sesión | Código listo; falta proyecto Firebase y Android |
-| T04 | 4 dic | Modelo, Firestore, listado, detalle y reglas | Código y prueba local de reglas listos; falta despliegue real |
-| T05 | 5 dic | Formulario, cámara/galería, GPS, fecha/hora y fotos sin pago | Código listo; falta prueba en dispositivo y Firestore |
-| T06 | 6 dic | OpenStreetMap, marcadores y detalle | Código listo; falta prueba en Android |
-| T07 | 7 dic | Perfil, historial y preferencias | Código listo; falta prueba de persistencia en Android |
-| T08 | 8 dic | Pruebas integrales Android, seguridad y correcciones | En curso: interfaz y preferencias en emulador; falta flujo Firebase real |
-| Entrega | 9 dic | Demostración y documentación final | Pendiente |
+| T03 | 3 dic | Registro e inicio de sesión | Validado en Android con Firebase real |
+| T04 | 4 dic | Modelo, Firestore, listado, detalle y reglas | Reglas publicadas y probadas con dos cuentas en Firebase real |
+| T05 | 5 dic | Formulario, cámara/galería, GPS, fecha/hora y fotos sin pago | Validado en emulador: galería, GPS, fecha/hora y foto en Firestore |
+| T06 | 6 dic | OpenStreetMap, marcadores y detalle | Validado en emulador con marcador y detalle |
+| T07 | 7 dic | Perfil, historial y preferencias | Validado: historial propio y filtro persistente |
+| T08 | 8 dic | Pruebas integrales Android, seguridad y correcciones | Completado: flujo Firebase real, dos cuentas y reglas verificadas |
+| Entrega | 9 dic | Demostración y documentación final | Video demo grabado; documentación actualizada |
 
 ## Criterios de cierre
 

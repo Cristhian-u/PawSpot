@@ -1,6 +1,6 @@
 # Configuración de Firebase para Android
 
-PawSpot contiene Authentication y Cloud Firestore, pero **no se ha conectado ni probado con un proyecto real**. Sigue estos pasos sin habilitar Blaze ni Firebase Storage.
+PawSpot usa Authentication y Cloud Firestore. **El 9 de diciembre de 2026 se conectó y probó con el proyecto Spark `pawspot-fc956`** (app Android `com.example.pawspot`). Sigue estos pasos para otro entorno sin habilitar Blaze ni Firebase Storage.
 
 ## 1. Registrar la app
 
@@ -43,7 +43,9 @@ firebase login
 firebase deploy --project ID_DEL_PROYECTO --only firestore
 ```
 
-La subida usa un lote con documentos en `reports` y `report_photos`. Comprueba con dos cuentas que se puede crear y leer, que el historial queda filtrado por dueño y que una modificación no autorizada se rechaza. Las reglas aún no se han validado en un proyecto real.
+La subida usa un lote con documentos en `reports` y `report_photos`. Comprueba con dos cuentas que se puede crear y leer, que el historial queda filtrado por dueño y que una modificación no autorizada se rechaza. Las reglas se publicaron desde la consola (Firestore → Reglas) y se validaron en el proyecto real con dos cuentas el 9 de diciembre de 2026. Si Firebase CLI no tiene sesión, pegar `firestore.rules` en la consola y pulsar Publicar es suficiente.
+
+Para la app solo hacen falta los cuatro valores de `config/firebase.local.json`; se pueden copiar del `google-services.json` descargado de la consola (`current_key`, `mobilesdk_app_id`, `project_number` y `project_id`).
 
 ## 5. Android
 

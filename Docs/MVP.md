@@ -36,7 +36,7 @@ Carpetas por función, modelos pequeños y servicios con interfaces donde se nec
 - Reporte y foto se crean en una escritura por lotes; las reglas comprueban ambos documentos. Edición y eliminación quedan fuera del MVP.
 - La foto se recodifica sin EXIF y las coordenadas se redondean a cuatro decimales. La ubicación aproximada es visible para cualquier usuario registrado.
 - El permiso de ubicación se solicita al obtener la posición. La cámara se abre solo al elegirla.
-- Las reglas pasaron una prueba de permisos en el emulador local de Firestore, pero **no se han desplegado ni probado contra un proyecto Firebase real**.
+- Las reglas pasaron la prueba de permisos en el emulador local de Firestore y, el 9 de diciembre de 2026, **se publicaron y verificaron en el proyecto Firebase real** con dos cuentas.
 
 ## Fuera de alcance
 
